@@ -1,0 +1,61 @@
+:root { --fondo: #0a0a09; --panel: #121211; --tinta: #e9e3d8; --suave: #99938a; --acento: #b0895a; --linea: #2a2825;
+  --bien: #7fae7a; --ojo: #d9a441; --mal: #e0705c; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--fondo); color: var(--tinta); font: 300 16px/1.5 "Jost", system-ui, sans-serif; color-scheme: dark; }
+header, main, form { max-width: 1120px; margin: 0 auto; padding: 0 clamp(14px, 4vw, 32px); }
+header { display: flex; justify-content: space-between; align-items: center; padding-block: 22px; }
+.marca { letter-spacing: .5em; font-weight: 400; font-size: 1.2rem; }
+.sub, small, .nota, .vacio { color: var(--suave); }
+h1, h2 { font: 300 1.7rem "Cormorant Garamond", Georgia, serif; margin: 0 0 16px; }
+h2 small { font: 300 .8rem "Jost", sans-serif; margin-left: 8px; }
+section { background: var(--panel); border: 1px solid var(--linea); padding: clamp(14px, 3vw, 24px); margin-bottom: 16px; min-width: 0; }
+.cifras { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; background: none; border: 0; padding: 0; }
+.cifras div { background: var(--panel); border: 1px solid var(--linea); padding: 18px; display: flex; flex-direction: column; }
+.cifras span { font-size: .72rem; text-transform: uppercase; letter-spacing: .18em; color: var(--suave); }
+.cifras strong { font: 400 2.5rem "Jost", sans-serif; line-height: 1.3; }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.aviso { border: 1px solid; border-left-width: 4px; padding: 12px 16px; margin: 0 0 16px; }
+.aviso.mal { border-color: var(--mal); } .aviso.ojo { border-color: var(--ojo); }
+.chip { white-space: nowrap; } .chip.bien { color: var(--bien); } .chip.ojo { color: var(--ojo); } .chip.mal { color: var(--mal); }
+#grafica { position: relative; }
+svg { display: block; overflow: visible; }
+svg text { fill: var(--suave); font-size: 11px; font-variant-numeric: tabular-nums; }
+svg .eje { text-anchor: middle; }
+svg .guia { stroke: var(--linea); }
+.barra path { fill: var(--acento); } .barra .zona { fill: transparent; }
+.barra:hover path, .barra:focus path { fill: #d0a875; } .barra:focus { outline: none; }
+.globo { position: absolute; top: 0; width: 160px; background: var(--fondo); border: 1px solid var(--linea); padding: 8px 12px; font-size: .8rem; pointer-events: none; }
+.globo b { display: block; font-size: 1.2rem; font-weight: 400; }
+article { display: grid; grid-template-columns: 1fr auto auto; gap: 16px; align-items: center; padding: 14px 0; border-top: 1px solid var(--linea); }
+article span, article small { display: block; }
+article strong { font-weight: 400; font-size: 1.2rem; }
+.acciones { display: flex; gap: 8px; }
+button { background: none; color: inherit; border: 1px solid var(--linea); padding: 9px 14px; font: inherit; font-size: .85rem; cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--acento); }
+button:disabled { opacity: .5; cursor: default; }
+.rollo { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .92rem; }
+th { text-align: left; font-weight: 400; color: var(--suave); font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; }
+th, td { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--linea); }
+a { color: var(--acento); }
+summary { cursor: pointer; color: var(--suave); font-size: .85rem; margin-top: 12px; }
+form { max-width: 360px; margin-top: 10vh; }
+label { display: block; margin-bottom: 14px; }
+input { display: block; width: 100%; padding: 10px; background: var(--panel); color: inherit; border: 1px solid var(--linea); font: inherit; }
+@media (max-width: 860px) {
+  .cifras { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .cifras strong { font-size: 1.8rem; }
+  .dos { grid-template-columns: 1fr; gap: 0; }
+  article { grid-template-columns: 1fr auto; }
+  .acciones { grid-column: 1 / -1; }
+  .acciones button { flex: 1; }
+  #inventario th:nth-child(4), #inventario td:nth-child(4) { display: none; }
+  th, td { padding-right: 8px; }
+}
+.titulo { display: flex; align-items: center; gap: 14px; }
+.titulo img { height: 44px; }
+form img { display: block; width: 130px; margin: 0 auto 24px; }
+form h1 { text-align: center; }
+form .btn { width: 100%; border-color: var(--acento); }
+#error { color: var(--mal); text-align: center; }

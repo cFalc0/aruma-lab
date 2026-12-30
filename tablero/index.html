@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>ARUMA LAB · Tablero</title>
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header><span class="titulo"><img src="logo.svg" alt=""><span class="marca" id="marca"></span></span><span class="sub" id="fecha"></span></header>
+
+  <form id="acceso" hidden>
+    <img src="logo.svg" alt="">
+    <h1>Entrar</h1>
+    <label><span id="rotulo-usuario">Correo</span><input type="email" name="correo" required autocomplete="username" autocapitalize="none"></label>
+    <label>Contraseña<input type="password" name="clave" required autocomplete="current-password"></label>
+    <button class="btn">Entrar</button>
+    <p id="error" role="alert"></p>
+  </form>
+
+  <main id="tablero" hidden>
+    <div id="avisos"></div>
+    <section class="cifras" id="cifras"></section>
+
+    <section>
+      <h2>Ventas por semana</h2>
+      <div id="grafica"></div>
+      <details><summary>Ver como tabla</summary><div class="rollo" id="tabla-semanas"></div></details>
+    </section>
+
+    <section>
+      <h2>Pedidos pendientes</h2>
+      <div id="pendientes"></div>
+    </section>
+
+    <div class="dos">
+      <section><h2>Inventario y producción</h2><div class="rollo" id="inventario"></div></section>
+      <section><h2>Ganancia por jabón <small>90 días</small></h2><div class="rollo" id="margen"></div></section>
+    </div>
+
+    <section>
+      <h2>Clientes por contactar <small>compraron hace más de 45 días y aceptan mensajes</small></h2>
+      <div class="rollo" id="clientes"></div>
+    </section>
+
+    <p class="nota" id="modo"></p>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="datos-demo.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
