@@ -49,6 +49,7 @@
     ofrecer([
       ["Hacer un pedido", pedir],
       ["Ayúdame a escoger", escoger],
+      ["Paquetes para eventos", eventos],
       ["Envíos y pago", responder(`Puedes recoger sin costo o pedir envío a domicilio por ${dinero(M.envio)}. Aceptamos transferencia, Mercado Pago o efectivo al recibir. Confirmamos por WhatsApp.`)],
       ["¿Cómo se hacen?", responder("Son jabones en frío: se mezclan, se cortan a mano y se curan seis semanas antes de salir del taller.")],
       ["Hablar con alguien", responder("En la versión final este botón abre WhatsApp. En este demo todavía no hay número.")]
@@ -82,16 +83,40 @@
     ofrecer([...lista, volver]);
   }
 
+  function eventos() {
+    decir("¿Qué van a celebrar?");
+    ofrecer([...["Boda", "Baby shower", "Despedida", "Evento de empresa", "Otro"].map((e) => [e, () => piezas(e)]), volver]);
+  }
+
+  function piezas(evento) {
+    decir("¿Cuántas piezas, más o menos?");
+    ofrecer([...["10 a 25", "26 a 50", "51 a 100", "Más de 100"].map((n) => [n, () => {
+      decir(`Anotado: ${evento.toLowerCase()}, ${n.toLowerCase()} piezas. En la versión final esto llega al taller y te respondemos por WhatsApp. En este demo no se envía.`);
+      ofrecer([volver]);
+    }]), volver]);
+  }
+
   function cerrar() {
     panel.hidden = true;
     boton.hidden = false;
     boton.setAttribute("aria-expanded", "false");
   }
 
-  boton.addEventListener("click", () => {
+  function mostrar() {
     panel.hidden = false;
     boton.hidden = true;
     boton.setAttribute("aria-expanded", "true");
+  }
+
+  // El botón de la sección de eventos abre la conversación directo en ese tema.
+  document.querySelector("[data-eventos]")?.addEventListener("click", () => {
+    mostrar();
+    eventos();
+    opciones.querySelector("button")?.focus();
+  });
+
+  boton.addEventListener("click", () => {
+    mostrar();
     if (!mensajes.children.length) inicio("Hola. ¿Qué quieres hacer?");
     opciones.querySelector("button")?.focus();
   });
