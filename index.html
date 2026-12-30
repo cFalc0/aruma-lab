@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0a0a09">
+  <title>ARUMA LAB · Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header id="barra">
+    <a class="marca" href="#"></a>
+    <nav>
+      <a href="#coleccion">Colección</a>
+      <a href="#ritual">El proceso</a>
+      <button class="enlace" id="abrir">Pedido · <span id="cuenta">0</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="portada">
+      <img src="img/portada.jpg" alt="">
+      <div class="velo"></div>
+      <div class="portada-texto">
+        <img class="simbolo" src="img/logo-simbolo.svg" alt="">
+        <p class="rotulo">Jabón en frío · Hecho en México</p>
+        <h1>Lo esencial,<br><em>sin prisa.</em></h1>
+        <a class="btn" href="#coleccion">Ver la colección</a>
+      </div>
+    </section>
+
+    <section class="manifiesto revelar">
+      <p>Cuatro barras. Aceites vegetales, ingredientes que se reconocen y seis semanas de curado antes de salir del taller.</p>
+    </section>
+
+    <div id="coleccion"></div>
+
+    <section class="estuche revelar" id="estuche"></section>
+
+    <section class="ritual" id="ritual">
+      <figure><img src="img/taller.jpg" alt="Barras curándose en el taller" loading="lazy"></figure>
+      <div class="revelar">
+        <p class="rotulo">El proceso</p>
+        <h2>Seis semanas no se pueden apurar.</h2>
+        <ol>
+          <li><span>Día 1</span><b>Mezcla y molde</b>Aceites y sosa se unen a baja temperatura.</li>
+          <li><span>Día 2</span><b>Corte</b>Cada barra se corta a mano.</li>
+          <li><span>Semanas 1 a 6</span><b>Curado</b>El agua se evapora; la barra se vuelve firme y suave.</li>
+          <li><span>Después</span><b>Entrega</b>Sale del taller lista para usarse.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span class="marca-pie"></span>
+    <p>Pide aquí. Confirmamos por WhatsApp.</p>
+    <p class="demo">Demo · marca, productos y precios de ejemplo · imágenes generadas con IA, no son el producto real · no se envía ningún pedido</p>
+  </footer>
+
+  <dialog id="pedido" aria-labelledby="titulo-pedido">
+    <div class="cabeza">
+      <h2 id="titulo-pedido">Tu pedido</h2>
+      <button class="cerrar" id="cerrar" aria-label="Cerrar">×</button>
+    </div>
+    <ul id="lineas"></ul>
+    <p id="vacio">Todavía no agregas nada.</p>
+    <form id="form">
+      <fieldset>
+        <legend>Entrega</legend>
+        <label class="opcion"><input type="radio" name="entrega" value="Recoger" checked> Paso a recoger</label>
+        <label class="opcion"><input type="radio" name="entrega" value="Envío"> Envío a domicilio</label>
+      </fieldset>
+      <label>Nombre<input name="nombre" required autocomplete="name"></label>
+      <label>Teléfono (WhatsApp)<input name="telefono" type="tel" required pattern="[0-9 ()+\-]{10,}" autocomplete="tel"></label>
+      <label>Correo (opcional)<input name="correo" type="email" autocomplete="email"></label>
+      <label id="campo-dir" hidden>Dirección<textarea name="direccion" rows="2" autocomplete="street-address"></textarea></label>
+      <label>Forma de pago
+        <select name="pago"><option>Transferencia</option><option>Mercado Pago</option><option>Efectivo al recibir</option></select>
+      </label>
+      <dl class="totales">
+        <dt>Subtotal</dt><dd id="subtotal"></dd>
+        <dt>Envío</dt><dd id="costo-envio"></dd>
+        <dt class="total">Total</dt><dd class="total" id="total"></dd>
+      </dl>
+      <button class="btn lleno" id="confirmar">Confirmar pedido</button>
+    </form>
+    <div id="listo" hidden>
+      <p><strong>Pedido registrado</strong> <span id="simulado">(simulado)</span></p>
+      <p>Así le llegaría el aviso al productor por Telegram:</p>
+      <pre id="telegram"></pre>
+    </div>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
