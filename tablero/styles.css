@@ -69,3 +69,6 @@ form .btn { width: 100%; border-color: var(--acento); }
 .derecha { display: flex; align-items: center; gap: 16px; }
 .salir { background: none; border: 1px solid var(--linea); color: var(--suave); font: 300 .8rem "Jost", sans-serif; letter-spacing: .14em; text-transform: uppercase; padding: 8px 14px; cursor: pointer; }
 .salir:hover, .salir:focus-visible { border-color: var(--acento); color: var(--tinta); }
+#buscar { max-width: 360px; margin-bottom: 8px; }
+.borrar { color: var(--mal); }
+.borrar:hover:not(:disabled) { border-color: var(--mal); }

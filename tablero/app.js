@@ -104,6 +104,16 @@ function pintar() {
        `<a href="https://wa.me/52${esc(c.telefono)}" target="_blank" rel="noopener">WhatsApp</a>`]));
   $("#tabla-semanas").innerHTML = tabla(["Semana", "Ventas", "Ganancia"], semanas.map((s) => [corta(s.semana), dinero(s.ventas), dinero(s.ganancia)]));
   grafica(semanas);
+  buscar();
+}
+
+// Solo muestra resultados con 3 caracteres o más, para no dejar la lista de clientes a la vista.
+function buscar() {
+  const t = $("#buscar").value.trim().toLowerCase();
+  if (t.length < 3) return ($("#encontrados").innerHTML = "");
+  $("#encontrados").innerHTML = tabla(["Cliente", "Teléfono", "Pedidos", ""], datos.clientes
+    .filter((c) => c.nombre.toLowerCase().includes(t) || c.telefono.includes(t)).slice(0, 8).map((c) =>
+      [esc(c.nombre), esc(c.telefono), c.pedidos, `<button type="button" class="borrar" data-tel="${esc(c.telefono)}">Borrar</button>`]));
 }
 
 async function mostrar() {
@@ -134,6 +144,24 @@ $("#pendientes").addEventListener("click", async (e) => {
     datos.pendientes = datos.pendientes.filter((x) => x !== p);
     datos.resumen.pendientes--;
   }
+  pintar();
+});
+
+$("#buscar").addEventListener("input", buscar);
+$("#encontrados").addEventListener("click", async (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  const c = datos.clientes.find((x) => x.telefono === b.dataset.tel);
+  if (!confirm(`¿Borrar a ${c.nombre} (${c.telefono}) y todos sus pedidos? No se puede deshacer.`)) return;
+  b.disabled = true;
+  if (real) {
+    const { error } = await sb.rpc("borrar_cliente", { p_telefono: c.telefono });
+    if (error) return alert("No se pudo borrar: " + error.message);
+    return mostrar();
+  }
+  // En el demo sin base solo se quita de la pantalla.
+  datos.clientes = datos.clientes.filter((x) => x !== c);
+  datos.pendientes = datos.pendientes.filter((p) => p.telefono !== c.telefono);
   pintar();
 });
 
