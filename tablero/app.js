@@ -180,11 +180,14 @@ if (!real) {
   const { data } = await sb.auth.getSession();
   if (data.session) mostrar();
   else $("#acceso").hidden = false;
+  $("#rotulo-usuario").textContent = "Usuario";
+  $("#acceso").correo.type = "text";
   $("#acceso").addEventListener("submit", async (e) => {
     e.preventDefault();
     const f = e.target;
-    const { error } = await sb.auth.signInWithPassword({ email: f.correo.value, password: f.clave.value });
-    if (error) $("#error").textContent = "Correo o contraseña incorrectos.";
+    const usuario = f.correo.value.trim().toLowerCase(), correo = usuario.includes("@") ? usuario : `${usuario}@${C.dominio}`;
+    const { error } = await sb.auth.signInWithPassword({ email: correo, password: f.clave.value });
+    if (error) $("#error").textContent = "Usuario o contraseña incorrectos.";
     else bienvenida();
   });
 })();
