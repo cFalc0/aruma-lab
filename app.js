@@ -98,6 +98,7 @@ document.addEventListener("click", (e) => {
 
 $("#abrir").addEventListener("click", abrir);
 $("#cerrar").addEventListener("click", () => $("#pedido").close());
+$("#regresar").addEventListener("click", () => $("#pedido").close());
 $("#form").addEventListener("change", pintarPedido);
 // Con Supabase configurado el pedido se guarda de verdad; el precio lo pone la base.
 async function guardar(pedido) {

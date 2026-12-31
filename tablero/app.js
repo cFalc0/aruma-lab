@@ -138,12 +138,43 @@ function escuchar() {
     recarga = setTimeout(() => mostrar().catch(() => {}), 800);
   }).subscribe((estado) => ($("#vivo").hidden = estado !== "SUBSCRIBED"));
 }
+// El navegador solo deja sonar después de un clic o una tecla en la página.
+let audio;
+for (const ev of ["pointerdown", "keydown"]) addEventListener(ev, () => {
+  audio ||= new AudioContext();
+  audio.resume();
+});
+function ding() {
+  if (audio?.state !== "running") return;
+  [[880, 0], [1318.5, 0.12]].forEach(([hz, espera]) => {
+    const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + espera;
+    o.frequency.value = hz;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.2, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
+    o.connect(g).connect(audio.destination);
+    o.start(t);
+    o.stop(t + 1);
+  });
+}
+
 function anunciar(texto) {
-  const a = document.createElement("div");
+  let pila = $("#avisos");
+  if (!pila) {
+    pila = document.createElement("div");
+    pila.id = "avisos";
+    document.body.append(pila);
+  }
+  const a = document.createElement("div"), x = document.createElement("button");
   a.className = "toast";
   a.setAttribute("role", "status");
-  a.textContent = texto;
-  document.body.append(a);
+  a.append(texto, x);
+  x.type = "button";
+  x.textContent = "×";
+  x.setAttribute("aria-label", "Cerrar aviso");
+  x.addEventListener("click", () => a.remove());
+  pila.append(a);
+  ding();
   setTimeout(() => a.remove(), 5000);
 }
 
