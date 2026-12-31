@@ -59,3 +59,10 @@ form img { display: block; width: 130px; margin: 0 auto 24px; }
 form h1 { text-align: center; }
 form .btn { width: 100%; border-color: var(--acento); }
 #error { color: var(--mal); text-align: center; }
+.saludo { position: fixed; inset: 0; z-index: 10; background: var(--fondo); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 24px; text-align: center; transition: opacity .6s; }
+.saludo img { width: 150px; animation: aparece .9s ease both; }
+.saludo p { margin: 0; font: 300 clamp(2rem, 6vw, 3.2rem) "Cormorant Garamond", Georgia, serif; animation: aparece .9s .25s ease both; }
+.saludo em { color: var(--acento); }
+.saludo.fuera { opacity: 0; pointer-events: none; }
+@keyframes aparece { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) { .saludo, .saludo * { animation: none; transition: none; } }

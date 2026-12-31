@@ -137,6 +137,18 @@ $("#pendientes").addEventListener("click", async (e) => {
 });
 
 $("#marca").textContent = C.marca;
+
+// Saludo al entrar; el tablero se carga detrás mientras se ve.
+function bienvenida() {
+  const s = document.createElement("div");
+  s.className = "saludo";
+  s.setAttribute("role", "status");
+  s.innerHTML = `<img src="logo.svg" alt=""><p>Bienvenido, <em>${esc(C.saludo || "")}</em></p>`;
+  document.body.append(s);
+  setTimeout(() => s.classList.add("fuera"), 2200);
+  setTimeout(() => s.remove(), 2800);
+  mostrar();
+}
 let espera;
 addEventListener("resize", () => { clearTimeout(espera); espera = setTimeout(() => datos && grafica(datos.semanas), 150); });
 
@@ -159,7 +171,7 @@ if (!real) {
     $("#error").textContent = "";
     if (f.correo.value.trim().toLowerCase() === C.acceso.usuario && await claveCorrecta(f.clave.value)) {
       sessionStorage.setItem("entrada", "1");
-      mostrar();
+      bienvenida();
     } else $("#error").textContent = "Usuario o contraseña incorrectos.";
   });
 } else (async () => {
@@ -173,6 +185,6 @@ if (!real) {
     const f = e.target;
     const { error } = await sb.auth.signInWithPassword({ email: f.correo.value, password: f.clave.value });
     if (error) $("#error").textContent = "Correo o contraseña incorrectos.";
-    else mostrar();
+    else bienvenida();
   });
 })();
