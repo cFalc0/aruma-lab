@@ -110,6 +110,7 @@ async function mostrar() {
   datos = await cargar();
   $("#acceso").hidden = true;
   $("#tablero").hidden = false;
+  $("#salir").hidden = false;
   $("#modo").textContent = real ? "" : "Demo con datos ficticios. Los cambios se pierden al recargar.";
   pintar();
 }
@@ -137,6 +138,13 @@ $("#pendientes").addEventListener("click", async (e) => {
 });
 
 $("#marca").textContent = C.marca;
+
+// Salir borra la sesión de este navegador y recarga, así no quedan datos en pantalla.
+$("#salir").addEventListener("click", async () => {
+  if (real) await sb.auth.signOut({ scope: "local" });
+  else sessionStorage.removeItem("entrada");
+  location.reload();
+});
 
 // Saludo al entrar; el tablero se carga detrás mientras se ve.
 function bienvenida() {
