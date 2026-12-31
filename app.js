@@ -107,16 +107,18 @@ async function guardar(pedido) {
     body: JSON.stringify({ p: pedido })
   });
   if (!r.ok) throw new Error((await r.json().catch(() => ({}))).message || "No se pudo enviar el pedido.");
+  return r.json(); // número de pedido
 }
 
 $("#form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const f = e.target, t = totales();
   if (!t.piezas) return;
+  let numero;
   if (M.supabaseUrl && M.supabaseAnonKey) {
     $("#confirmar").disabled = true;
     try {
-      await guardar({
+      numero = await guardar({
         ...Object.fromEntries(["nombre", "telefono", "correo", "direccion"].map((k) => [k, f[k].value])),
         entrega: f.entrega.value, forma_pago: f.pago.value,
         items: [...carrito].map(([producto, cantidad]) => ({ producto, cantidad }))
@@ -129,12 +131,13 @@ $("#form").addEventListener("submit", async (e) => {
   }
   const lineas = [...carrito].map(([id, n]) => `• ${n} × ${buscar(id).nombre}`);
   // textContent: lo que escribe el usuario nunca se interpreta como HTML.
-  $("#telegram").textContent = [
-    "Nuevo pedido",
-    `${f.nombre.value} · ${f.telefono.value}`,
+  $("#resumen-pedido").textContent = [
+    numero ? `Pedido #${numero}` : "Pedido",
+    `A nombre de ${f.nombre.value}`,
     ...lineas,
     `Entrega: ${f.entrega.value}${t.conEnvio ? " — " + f.direccion.value : ""}`,
     `Pago: ${f.pago.value}`,
+    ...(t.envio ? [`Envío: ${dinero(t.envio)}`] : []),
     `Total: ${dinero(t.total)}`
   ].join("\n");
   carrito.clear();

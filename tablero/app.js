@@ -3,6 +3,7 @@ const $ = (s) => document.querySelector(s);
 const real = Boolean(C.supabaseUrl && C.supabaseAnonKey);
 const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`); // los nombres vienen de internet
 const dinero = (n) => "$" + Math.round(Number(n)).toLocaleString("es-MX");
+const whatsapp = (tel, texto) => `https://wa.me/${tel.length === 10 ? "52" + tel : tel}${texto ? "?text=" + encodeURIComponent(texto) : ""}`;
 const corta = (f) => new Date(f + "T12:00").toLocaleDateString("es-MX", { day: "numeric", month: "short" });
 let sb, datos;
 
@@ -89,6 +90,7 @@ function pintar() {
         <small>${corta(p.fecha)} · ${esc(p.canal)} · ${esc(p.entrega)} · ${esc(p.estado)}</small></div>
       <strong>${dinero(p.total)}</strong>
       <div class="acciones">
+        <a class="wa" target="_blank" rel="noopener" href="${esc(whatsapp(p.telefono, `Hola ${p.cliente.split(" ")[0]}, te escribimos de ${C.marca} por tu pedido #${p.id}: ${p.detalle}. Total ${dinero(p.total)}.`))}">WhatsApp</a>
         <button data-id="${p.id}" data-pagado="1" ${p.pagado ? "disabled" : ""}>${p.pagado ? "Pagado ✓" : "Marcar pagado"}</button>
         <button data-id="${p.id}" data-estado="entregado">Entregado</button>
       </div>
@@ -101,7 +103,7 @@ function pintar() {
   $("#clientes").innerHTML = tabla(["Cliente", "Última compra", "Pedidos", "Ha comprado", ""], clientes
     .filter((c) => c.acepta_mensajes && c.dias_sin_comprar > 45).slice(0, 8).map((c) =>
       [esc(c.nombre), `hace ${c.dias_sin_comprar} días`, c.pedidos, dinero(c.total),
-       `<a href="https://wa.me/52${esc(c.telefono)}" target="_blank" rel="noopener">WhatsApp</a>`]));
+       `<a href="${esc(whatsapp(c.telefono))}" target="_blank" rel="noopener">WhatsApp</a>`]));
   $("#tabla-semanas").innerHTML = tabla(["Semana", "Ventas", "Ganancia"], semanas.map((s) => [corta(s.semana), dinero(s.ventas), dinero(s.ganancia)]));
   grafica(semanas);
   buscar();
@@ -123,6 +125,26 @@ async function mostrar() {
   $("#salir").hidden = false;
   $("#modo").textContent = real ? "" : "Demo con datos ficticios. Los cambios se pierden al recargar.";
   pintar();
+  if (real) escuchar();
+}
+
+// En vivo: Supabase avisa de cada cambio (respetando las mismas reglas de acceso) y se vuelve a consultar.
+let canal, recarga;
+function escuchar() {
+  if (canal) return;
+  canal = sb.channel("cambios").on("postgres_changes", { event: "*", schema: "public" }, (c) => {
+    if (c.table === "pedidos" && c.eventType === "INSERT") anunciar("Entró un pedido nuevo");
+    clearTimeout(recarga);
+    recarga = setTimeout(() => mostrar().catch(() => {}), 800);
+  }).subscribe((estado) => ($("#vivo").hidden = estado !== "SUBSCRIBED"));
+}
+function anunciar(texto) {
+  const a = document.createElement("div");
+  a.className = "toast";
+  a.setAttribute("role", "status");
+  a.textContent = texto;
+  document.body.append(a);
+  setTimeout(() => a.remove(), 5000);
 }
 
 $("#pendientes").addEventListener("click", async (e) => {
