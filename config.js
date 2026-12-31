@@ -3,7 +3,7 @@ window.MARCA = {
   nombre: "ARUMA LAB",
   logo: "img/logo-completo.svg", // logo completo para el pie; vacío = solo el nombre
   envio: 99, // MXN
-  supabaseUrl: "", supabaseAnonKey: "", // vacíos = el pedido solo se simula
+  supabaseUrl: "https://zqaeebamsedropnsoscd.supabase.co", supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpxYWVlYmFtc2Vkcm9wbnNvc2NkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg2NzY1ODUsImV4cCI6MjExNDI1MjU4NX0.r6PxGyxIrK7HAvmi8IEb_uco1dvL6z54mtF_zQdxF9k", // llave anon, pública por diseño; vacíos = el pedido solo se simula
   jabones: [
     { id: "obsidiana", nombre: "Obsidiana", precio: 190, peso: "120 g",
       familia: "Mineral · fresco", texto: "Carbón activado, romero y lavanda. Para quitarse el día de encima.",
