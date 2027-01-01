@@ -159,10 +159,10 @@ function ding() {
 }
 
 function anunciar(texto) {
-  let pila = $("#avisos");
+  let pila = $("#toasts");
   if (!pila) {
     pila = document.createElement("div");
-    pila.id = "avisos";
+    pila.id = "toasts";
     document.body.append(pila);
   }
   const a = document.createElement("div"), x = document.createElement("button");
